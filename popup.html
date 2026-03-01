@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h2>Korean Translator</h2>
+
+    <div class="setting-row toggle-row">
+      <label>Translation</label>
+      <label class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <label for="apiKey">Groq API Key</label>
+      <input type="password" id="apiKey" placeholder="gsk_...">
+      <small><a href="https://console.groq.com/keys" target="_blank">Get your key</a></small>
+    </div>
+
+    <div class="setting-row">
+      <label for="targetLang">Translate to</label>
+      <select id="targetLang">
+        <option value="ru">Russian</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <label for="model">Model</label>
+      <select id="model">
+        <option value="llama-3.1-8b-instant">Fast (Llama 8B)</option>
+        <option value="llama-3.3-70b-versatile">Quality (Llama 70B)</option>
+      </select>
+    </div>
+
+    <button id="saveBtn">Save Settings</button>
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
