@@ -89,7 +89,7 @@ function queueForTranslation(textNode) {
 
   // Wrap: <span class="kr-translate-wrapper">
   //         <span class="kr-original-text">original</span>
-  //         <span class="kr-translation-text" style="display:none"></span>
+  //         <span class="kr-translation-text">translation</span>
   //       </span>
   const wrapper = document.createElement('span');
   wrapper.className = WRAPPER_CLASS;
@@ -101,7 +101,6 @@ function queueForTranslation(textNode) {
 
   const translationSpan = document.createElement('span');
   translationSpan.className = TRANSLATION_CLASS;
-  translationSpan.style.display = 'none';
 
   wrapper.appendChild(originalSpan);
   wrapper.appendChild(translationSpan);
@@ -183,7 +182,6 @@ async function sendBatch(items) {
     for (const item of items) {
       item.wrapper.setAttribute(TRANSLATED_ATTR, 'error');
       item.translationSpan.textContent = 'Translation error';
-      item.translationSpan.style.display = '';
     }
   }
 }
@@ -201,7 +199,6 @@ function applyTranslations(items, translations) {
       }
 
       item.translationSpan.textContent = translation;
-      item.translationSpan.style.display = '';
       item.wrapper.setAttribute(TRANSLATED_ATTR, 'done');
     }
   });
@@ -233,10 +230,31 @@ function startMutationObserver() {
   });
 }
 
-// ─── Toggle Translations ───
+// ─── Toggle Original/Translation on Click ───
+const SHOWING_ATTR = 'data-kr-showing';
+
+document.addEventListener('click', (e) => {
+  const wrapper = e.target.closest('.' + WRAPPER_CLASS);
+  if (!wrapper) return;
+  if (wrapper.getAttribute(TRANSLATED_ATTR) !== 'done') return;
+
+  const current = wrapper.getAttribute(SHOWING_ATTR);
+  if (current === 'original') {
+    wrapper.removeAttribute(SHOWING_ATTR);
+  } else {
+    wrapper.setAttribute(SHOWING_ATTR, 'original');
+  }
+});
+
+// ─── Toggle All Translations (from popup) ───
 function toggleTranslations(show) {
-  document.querySelectorAll('.' + TRANSLATION_CLASS).forEach(el => {
-    el.style.display = show ? '' : 'none';
+  const wrappers = document.querySelectorAll('.' + WRAPPER_CLASS + '[' + TRANSLATED_ATTR + '="done"]');
+  wrappers.forEach(wrapper => {
+    if (show) {
+      wrapper.removeAttribute(SHOWING_ATTR);
+    } else {
+      wrapper.setAttribute(SHOWING_ATTR, 'original');
+    }
   });
 }
 

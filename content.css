@@ -2,37 +2,46 @@
 .kr-translate-wrapper {
   display: inline !important;
   position: relative;
+  cursor: pointer;
 }
 
-/* Original text */
+/* Original text — hidden by default after translation */
 .kr-original-text {
   display: inline;
 }
 
-/* Translation text — shown below original */
+.kr-translate-wrapper[data-kr-translated="done"] .kr-original-text {
+  display: none;
+}
+
+/* Translation text — replaces original inline */
 .kr-translation-text {
-  display: block;
-  font-size: 0.85em;
-  line-height: 1.3;
-  color: #1a73e8;
-  margin-top: 2px;
-  padding: 1px 4px;
-  border-left: 2px solid #1a73e8;
-  background-color: rgba(26, 115, 232, 0.04);
-  font-style: italic;
+  display: inline;
   word-break: break-word;
 }
 
-/* Hover highlight — link original ↔ translation */
-.kr-translate-wrapper:hover {
-  background-color: rgba(26, 115, 232, 0.08);
-  border-radius: 2px;
+/* Translated state — subtle underline hint that it's clickable */
+.kr-translate-wrapper[data-kr-translated="done"] {
+  border-bottom: 1px dashed rgba(26, 115, 232, 0.4);
 }
 
-/* Pending — pulsing dots */
+/* When showing original (tapped) — flip visibility */
+.kr-translate-wrapper[data-kr-showing="original"] .kr-original-text {
+  display: inline;
+}
+
+.kr-translate-wrapper[data-kr-showing="original"] .kr-translation-text {
+  display: none;
+}
+
+.kr-translate-wrapper[data-kr-showing="original"] {
+  border-bottom: 1px dashed rgba(232, 115, 26, 0.4);
+}
+
+/* Pending — show original with pulsing dots */
 .kr-translate-wrapper[data-kr-translated="pending"] .kr-translation-text {
   color: #999;
-  border-left-color: #ccc;
+  display: none;
 }
 
 .kr-translate-wrapper[data-kr-translated="pending"] .kr-translation-text::after {
@@ -48,11 +57,14 @@
 /* Error state */
 .kr-translate-wrapper[data-kr-translated="error"] .kr-translation-text {
   color: #d93025;
-  border-left-color: #d93025;
-  font-size: 0.8em;
+  font-size: 0.85em;
 }
 
-/* Failed state — hide */
+/* Failed state — hide translation, show original */
 .kr-translate-wrapper[data-kr-translated="failed"] .kr-translation-text {
   display: none;
+}
+
+.kr-translate-wrapper[data-kr-translated="failed"] .kr-original-text {
+  display: inline;
 }
